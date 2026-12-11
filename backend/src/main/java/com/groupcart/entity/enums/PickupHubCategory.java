@@ -1,0 +1,10 @@
+package com.groupcart.entity.enums;
+
+public enum PickupHubCategory {
+    CLUBHOUSE,
+    SECURITY_RECEPTION,
+    DESIGNATED_COLLECTION_AREA,
+    LOCAL_PICKUP_LOCATION,
+    PARTICIPATING_STORE,
+    APPROVED_COLLECTION_POINT
+}

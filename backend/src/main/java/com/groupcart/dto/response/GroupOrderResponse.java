@@ -1,0 +1,49 @@
+package com.groupcart.dto.response;
+
+import com.groupcart.entity.enums.CommunityType;
+import com.groupcart.entity.enums.DeliveryAllocationMethod;
+import com.groupcart.entity.enums.DeliveryMethod;
+import com.groupcart.entity.enums.GroupOrderStatus;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.List;
+
+public record GroupOrderResponse(
+    Long id,
+    String groupCode,
+    String title,
+    Long communityId,
+    String communityName,
+    CommunityType communityType,
+    String zoneName,
+    Long storeId,
+    String storeName,
+    DeliveryMethod deliveryMethod,
+    DeliveryAllocationMethod allocationMethod,
+    BigDecimal adminConfiguredShare,
+    Long pickupPointId,
+    String pickupPointName,
+    String pickupPointAddress,
+    String pickupPointInstructions,
+    Long creatorId,
+    String creatorDisplayName,
+    GroupOrderStatus status,
+    BigDecimal minOrderValue,
+    BigDecimal baseDeliveryFee,
+    BigDecimal doorstepSurcharge,
+    BigDecimal taxRatePercent,
+    BigDecimal currentSubtotal,
+    BigDecimal remainingToMinOrder,
+    Integer progressPercentage,
+    Boolean thresholdMet,
+    BigDecimal estimatedSharePerMember,
+    BigDecimal estimatedDeliverySavingsPerMember,
+    Integer memberCount,
+    Integer maxMembers,
+    LocalDateTime closingTime,
+    Boolean joinedByCurrentUser,
+    Boolean checkedOutByCurrentUser,
+    List<GroupMemberResponse> members,
+    LocalDateTime createdAt,
+    LocalDateTime updatedAt
+) {}
