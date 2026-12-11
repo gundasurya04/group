@@ -176,7 +176,7 @@ export function HomePage() {
         <div className="lg:col-span-6">
           <div className="overflow-hidden rounded-2xl border border-[var(--gc-border)] shadow-soft bg-[var(--gc-surface)]">
             <img
-              src="/images/hero-groupcart.jpg"
+              src={`${import.meta.env.BASE_URL}images/hero-groupcart.jpg`}
               alt="Neighbours collecting shared grocery packages together"
               className="h-72 sm:h-96 lg:h-[440px] w-full object-cover"
             />

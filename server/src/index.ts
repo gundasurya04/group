@@ -4,6 +4,7 @@ import express from "express";
 import helmet from "helmet";
 import { Server as SocketIOServer } from "socket.io";
 import { ENV } from "./config/env.js";
+import { ensureDatabaseInitialized } from "./db/bootstrap.js";
 import { pool } from "./db/pool.js";
 import { resolveUserFromToken } from "./middleware/auth.js";
 import { addressesRouter } from "./routes/addresses.js";
@@ -19,7 +20,7 @@ import { registerSocketServer } from "./services/notificationService.js";
 import { errorHandler } from "./utils/errors.js";
 
 const LAN_OR_TUNNEL_ORIGIN_RE =
-  /^https?:\/\/(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)(:\d+)?$|^https:\/\/[a-z0-9.-]+\.(trycloudflare\.com|lhr\.life|loca\.lt|ngrok-free\.app)$/i;
+  /^https?:\/\/(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)(:\d+)?$|^https:\/\/([a-z0-9.-]+\.(trycloudflare\.com|lhr\.life|loca\.lt|ngrok-free\.app)|[a-z0-9-]+\.(github\.io|onrender\.com))$/i;
 
 function isAllowedOrigin(origin: string | undefined): boolean {
   if (!origin) return true;
@@ -143,6 +144,7 @@ io.on("connection", (socket) => {
 
 async function boot() {
   await pool.query("SELECT 1");
+  await ensureDatabaseInitialized();
   server.listen(ENV.PORT, () => {
     console.log(`GroupCart Node+Express+SocketIO server running on http://localhost:${ENV.PORT}`);
   });

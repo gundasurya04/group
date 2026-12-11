@@ -1,0 +1,29 @@
+databases:
+  - name: groupcart-db
+    databaseName: groupcart
+    user: groupcart
+    plan: free
+    postgresMajorVersion: "17"
+
+services:
+  - type: web
+    name: groupcart-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_SSL
+        value: "true"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: groupcart-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: https://gundasurya04.github.io

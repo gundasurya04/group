@@ -70,7 +70,20 @@ GroupCart is a full-stack neighbourhood grocery group-buying platform where near
 .\scripts\start-phone-tunnel.ps1
 ```
 
-### 5. Production Builds
+### 5. Cloud Deployment (GitHub Pages + Render Backend)
+
+1. **Deploy Backend & PostgreSQL (`render.yaml`):**
+   - Go to Render -> **New +** -> **Blueprint** -> connect `https://github.com/gundasurya04/group`.
+   - `render.yaml` provisions managed PostgreSQL 17 (`groupcart-db`) and Node.js Web Service (`groupcart-api`); on first startup the backend automatically creates all 17 tables and seeds demo data.
+   - Note your Render URL, e.g. `https://groupcart-api.onrender.com`.
+
+2. **Connect & Publish Frontend on GitHub Pages (`.github/workflows/deploy-pages.yml`):**
+   - In your GitHub repo **Settings → Secrets and variables → Actions → Variables**, add:
+     - `VITE_API_BASE_URL` = `https://<your-render-service>.onrender.com/api`
+     - `VITE_SOCKET_URL` = `https://<your-render-service>.onrender.com`
+   - In **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions** and run/re-run the **Deploy GroupCart Frontend to GitHub Pages** workflow.
+
+### 6. Production Builds
 
 ```powershell
 cd server; npm run build

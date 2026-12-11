@@ -1,8 +1,14 @@
 import { Pool, PoolClient, QueryResult, QueryResultRow } from "pg";
 import { ENV } from "../config/env.js";
 
+const isLocalDb = /localhost|127\.0\.0\.1/.test(ENV.DATABASE_URL);
+const useSsl =
+  process.env.DATABASE_SSL === "true" ||
+  (!isLocalDb && process.env.DATABASE_SSL !== "false");
+
 export const pool = new Pool({
   connectionString: ENV.DATABASE_URL,
+  ssl: useSsl ? { rejectUnauthorized: false } : undefined,
   max: 15,
   idleTimeoutMillis: 30000,
   connectionTimeoutMillis: 10000,
